@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 from app.api.health import router as health_router
 from app.api.routes import router as api_router
 from app.core.config import get_settings
+from app.services.verification import InvalidInput
 
 
 def create_app() -> FastAPI:
@@ -25,6 +26,10 @@ def create_app() -> FastAPI:
             allow_methods=["GET", "POST"],
             allow_headers=["Content-Type"],
         )
+
+    @application.exception_handler(InvalidInput)
+    async def invalid_input_handler(_request: Request, exc: InvalidInput) -> JSONResponse:
+        return JSONResponse(status_code=422, content={"detail": str(exc)})
 
     @application.exception_handler(Exception)
     async def unhandled_exception_handler(_request: Request, _exc: Exception) -> JSONResponse:
