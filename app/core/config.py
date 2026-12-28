@@ -18,7 +18,10 @@ class Settings(BaseSettings):
     app_env: str = "development"
     app_mode: str = "scaffold"
 
-    cors_origins: str = "http://127.0.0.1:8000,http://localhost:8000"
+    cors_origins: str = (
+        "http://127.0.0.1:3000,http://localhost:3000,"
+        "http://127.0.0.1:5500,http://localhost:5500"
+    )
 
     max_input_length: int = 2000
     max_claim_length: int = 500

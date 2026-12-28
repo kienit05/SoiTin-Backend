@@ -1,24 +1,20 @@
-from pathlib import Path
-
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import JSONResponse
 
 from app.api.health import router as health_router
 from app.api.routes import router as api_router
 from app.core.config import get_settings
 
-WEB_DIR = Path(__file__).resolve().parent.parent / "web"
-
 
 def create_app() -> FastAPI:
-    """Khởi tạo ứng dụng FastAPI cho SoiTin."""
+    """Khởi tạo ứng dụng FastAPI cho SoiTin Backend API."""
     settings = get_settings()
 
     application = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
-        description="Hệ thống hỗ trợ kiểm chứng thông tin tiếng Việt bằng bằng chứng từ báo chí.",
+        description="Backend API cho hệ thống hỗ trợ kiểm chứng thông tin tiếng Việt SoiTin.",
     )
 
     if settings.cors_origin_list:
@@ -44,13 +40,16 @@ def create_app() -> FastAPI:
     application.include_router(health_router)
     application.include_router(api_router)
 
-    @application.get("/", include_in_schema=False)
-    def home_page() -> FileResponse:
-        return FileResponse(WEB_DIR / "index.html")
-
-    @application.get("/check", include_in_schema=False)
-    def check_page() -> FileResponse:
-        return FileResponse(WEB_DIR / "check.html")
+    @application.get("/", tags=["meta"])
+    def root() -> dict[str, str]:
+        """Thông tin cơ bản về SoiTin Backend API."""
+        return {
+            "app": settings.app_name,
+            "version": settings.app_version,
+            "mode": settings.app_mode,
+            "docs": "/docs",
+            "health": "/health/live",
+        }
 
     return application
 

@@ -23,14 +23,13 @@ def test_health_ready() -> None:
     assert body["mode"] == "scaffold"
 
 
-def test_web_pages_served() -> None:
-    home = client.get("/")
-    assert home.status_code == 200
-    assert "SoiTin" in home.text
-
-    check = client.get("/check")
-    assert check.status_code == 200
-    assert "Quét câu" in check.text
+def test_root_returns_api_info() -> None:
+    resp = client.get("/")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["app"] == "SoiTin"
+    assert body["docs"] == "/docs"
+    assert body["health"] == "/health/live"
 
 
 def test_split_sentences_handles_abbreviations_and_decimals() -> None:

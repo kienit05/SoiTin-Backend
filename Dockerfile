@@ -9,7 +9,6 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
-COPY web ./web
 COPY scripts ./scripts
 
 RUN useradd --create-home --uid 10001 soitin && chown -R soitin:soitin /app
