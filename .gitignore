@@ -19,4 +19,5 @@ dist/
 !/models/.gitkeep
 .ipynb_checkpoints/
 *.csv
+!/docs/system-design/test-cases.csv
 *.log
